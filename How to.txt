@@ -1,0 +1,71 @@
+Perfect 👏 — that means your system is fully functional now:
+Tradiing method: Rule based run when no A.I detected, rule based is based on weights, if A.I is detected a consensus must reach
+
+✅ 1. MT5_AutoTrader_Balanced.py → runs live trading logic
+✅ 2. MT5_Training_Logic.py → collects market + pattern data
+✅ 3. Train_AI_Model.py → trains the model from your collected data
+✅ CSV files:
+
+market_signals.csv → logs live signals (even when no trade)
+
+training_data.csv → labeled dataset for supervised learning
+
+🧩 Here’s how everything ties together
+🔹 Step 1 — Data Collection (MT5_Training_Logic.py --collect)
+
+Pulls historical EURUSD candles (or your chosen symbol).
+
+Computes EMA, RSI, ADX, ATR, Bollinger Bands, candlestick patterns, etc.
+
+Labels them automatically (1 = strong move, 0 = flat/no move).
+
+Saves that as training_data.csv.
+
+You can run it again anytime to refresh or expand the data.
+
+🔹 Step 2 — Training (Train_AI_Model.py)
+
+Reads training_data.csv
+
+Normalizes features
+
+Trains an MLP neural network to predict trade success probability
+
+Saves:
+
+model_balanced_ai.h5 → the trained brain 🧠
+
+scaler_balanced_ai.pkl → ensures live data is scaled the same way
+
+Run with:
+
+python Train_AI_Model.py
+
+🔹 Step 3 — Live Mode (MT5_AutoTrader_Balanced.py)
+
+Opens and manages live demo trades
+
+Logs signals into market_signals.csv
+
+Trailing stop and TP logic are active
+
+(Next upgrade) → it can load your trained AI model
+and make smarter trade decisions automatically.
+
+🧠 Your next step now
+
+Train your model by running:
+
+python Train_AI_Model.py
+
+
+Once it completes, you’ll see:
+
+✅ Model saved: model_balanced_ai.h5
+✅ Scaler saved: scaler_balanced_ai.pkl
+📊 Final Accuracy: XX.XX%
+
+
+Then we’ll make your AutoTrader load model_balanced_ai.h5 automatically and use it for live signal scoring.
+
+Would you like me to integrate that next — so your AutoTrader can use your newly trained AI predictions for real trading signals?
